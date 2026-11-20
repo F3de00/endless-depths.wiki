@@ -1,6 +1,6 @@
-# RPJ - Dungeon Crawler
+# Endless Depths
 
-RPJ è un gioco di ruolo a turni in Java con interfaccia JavaFX. Il giocatore sceglie un eroe e attraversa un dungeon infinito: ogni ciclo di quattro stanze contiene due combattimenti, un riposo e un boss. Dopo ogni boss l'eroe sceglie un potenziamento, ma anche i nemici diventano più forti a ogni ciclo, quindi prima o poi la partita finisce. Lo scopo è superare più stanze possibile.
+Endless Depths è un gioco di ruolo a turni. Il giocatore sceglie un eroe e attraversa un dungeon infinito: ogni ciclo di quattro stanze contiene due combattimenti, un riposo e un boss. Dopo ogni boss l'eroe sceglie un potenziamento, ma anche i nemici diventano più forti a ogni ciclo, quindi prima o poi la partita finisce. Lo scopo è superare più stanze possibile.
 
 Compilazione ed esecuzione:
 
