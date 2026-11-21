@@ -71,3 +71,4 @@ La partita finisce solo con la sconfitta dell'eroe. La schermata finale mostra l
 - Nella schermata di esplorazione, cioè prima di entrare in una stanza, il pulsante **Salva ed esci** salva la partita in corso e torna alla schermata iniziale. Anche la partita interrotta viene registrata come ultima partita (e come record, se lo supera).
 - **Continua partita** riprende la partita salvata dalla stessa stanza, con la stessa vita, lo stesso mana e gli stessi potenziamenti.
 - Esiste una sola partita salvata: un nuovo salvataggio sostituisce il precedente.
+- Quando l'eroe viene sconfitto la partita salvata viene cancellata: dalla schermata iniziale si può solo iniziare una nuova partita.

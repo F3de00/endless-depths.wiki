@@ -69,7 +69,7 @@ Tutti i package sono sotto `it.unicam.cs.mpgc.rpg127378`.
 
 | Classe / interfaccia | Tipo | Responsabilità |
 |---|---|---|
-| `RepositoryPartite` | interfaccia | Salva e carica la partita in corso, l'ultima partita e la migliore. Non sa come vengono memorizzati i dati. |
+| `RepositoryPartite` | interfaccia | Salva, carica e cancella la partita in corso; salva e carica l'ultima partita e la migliore. Non sa come vengono memorizzati i dati. |
 | `PartitaSalvata` | record | I dati necessari per riprendere una partita: tipo dell'eroe, vita, mana, bonus totale, stanze completate. |
 | `RisultatoPartita` | record | Una partita conclusa o interrotta: tipo dell'eroe e stanze superate. |
 
@@ -77,7 +77,7 @@ Tutti i package sono sotto `it.unicam.cs.mpgc.rpg127378`.
 
 | Classe / interfaccia | Tipo | Responsabilità |
 |---|---|---|
-| `ServizioPartite` | classe | Punto di accesso dei controller per tutto ciò che riguarda le partite e il loro salvataggio: eroi disponibili, nuova partita, ripresa della partita salvata, salvataggio, ultima partita e record. A ogni partita creata o ripresa iscrive un osservatore che, alla sconfitta, registra il risultato; lo registra anche quando la partita viene salvata. Decide se un risultato è un nuovo record. |
+| `ServizioPartite` | classe | Punto di accesso dei controller per tutto ciò che riguarda le partite e il loro salvataggio: eroi disponibili, nuova partita, ripresa della partita salvata, salvataggio, ultima partita e record. A ogni partita creata o ripresa iscrive un osservatore che, alla sconfitta, cancella la partita salvata e registra il risultato; lo registra anche quando la partita viene salvata. Decide se un risultato è un nuovo record. |
 
 ## `persistenza`
 
@@ -96,13 +96,17 @@ Tutti i package sono sotto `it.unicam.cs.mpgc.rpg127378`.
 | `ControllerRiposo` | classe | Mostra cosa ha recuperato l'eroe nella stanza di riposo. |
 | `ControllerPotenziamento` | classe | Mostra lo stato dell'eroe e un pulsante per ogni `Potenziamento`. |
 | `ControllerFine` | classe | Mostra le stanze superate e il pulsante Gioca ancora. |
+| `PannelloCreatura` | classe | Crea il riquadro di una creatura usato da più schermate: immagine, nome, barra della vita e, se la creatura ha mana, barra del mana, ognuna con il valore attuale e quello massimo. |
+| `ImmagineCreatura` | classe | Carica l'immagine di un tipo di creatura dal file `immagini/<tipo>.png`. Se il file non esiste restituisce un `Optional` vuoto e la creatura viene mostrata senza immagine. |
 
 ## `App`
 
 | Classe | Responsabilità |
 |---|---|
-| `App` | Avvia JavaFX, crea catalogo, generatore, fabbrica, repository JSON e servizio, crea la finestra (960x640 o il 90% dello schermo se più piccolo, non ridimensionabile) e mostra la schermata iniziale. È l'unico punto in cui si scelgono le implementazioni concrete. |
+| `App` | Avvia JavaFX, crea catalogo, generatore, fabbrica, repository JSON e servizio, crea la finestra (1200x800 o il 90% dello schermo se più piccolo, non ridimensionabile) e mostra la schermata iniziale. È l'unico punto in cui si scelgono le implementazioni concrete. |
 
 ## Risorse (`view`)
 
 `SceltaEroe.fxml`, `Esplorazione.fxml`, `Combattimento.fxml`, `Riposo.fxml`, `Potenziamento.fxml`, `Fine.fxml` e `stile.css`. Le schermate usano contenitori standard (`VBox`, `HBox`) e non indicano il controller: lo collega `Navigatore`. I colori sono definiti una sola volta nel foglio di stile e usati per nome.
+
+Le immagini di eroi, nemici e fuoco sono nella cartella `immagini/`: sprite in pixel art di 16×16 pixel, ingranditi senza sfumature. Il font Jersey 15 è nella cartella `font/` insieme alla sua licenza. Le fonti sono indicate nel README.

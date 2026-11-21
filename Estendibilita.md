@@ -6,7 +6,7 @@ Le aggiunte più probabili si fanno aggiungendo classi o dati, senza modificare 
 
 | Per aggiungere | Basta |
 |---|---|
-| un eroe, un nemico o un boss | una nuova `StatisticheBase` nel catalogo: la schermata iniziale e il generatore del dungeon la usano da soli |
+| un eroe, un nemico o un boss | una nuova `StatisticheBase` nel catalogo: la schermata iniziale e il generatore del dungeon la usano da soli; per mostrarne l'immagine basta aggiungere un PNG con il nome del tipo nella cartella `immagini/` |
 | un'azione (per esempio un veleno) | una classe che implementa `Azione`, assegnata ai tipi che devono averla |
 | un potenziamento | un nuovo valore dell'enum `Potenziamento` |
 | un tipo di persistenza (database, servizio remoto) | una classe che implementa `RepositoryPartite` e una riga in `App` |

@@ -23,5 +23,5 @@ Controller ──► ServizioPartite ──► RepositoryPartite (interfaccia, n
 
 - `RepositoryPartite` dice cosa si salva e si carica, non come.
 - `RepositoryPartiteJson` è l'unica classe che conosce il formato JSON e i file.
-- `ServizioPartite` decide quando salvare e se una partita è un nuovo record.
+- `ServizioPartite` decide quando salvare, quando cancellare la partita salvata (alla sconfitta) e se una partita è un nuovo record.
 - Solo `App` sceglie l'implementazione: per salvare in un altro modo (database, servizio remoto) basta una nuova classe che implementa `RepositoryPartite` e una riga in `App`.
